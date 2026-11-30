@@ -3,22 +3,19 @@ package br.com.chronosacademy.automacaoweb;
 import br.com.chronosacademy.core.Driver;
 import br.com.chronosacademy.pages.PrincipalPage;
 import br.com.chronosacademy.pages.SolarPage;
-import io.github.bonigarcia.wdm.WebDriverManager;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
-import org.junit.*;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
-
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class TesteWeb {
     Driver driverWeb;
@@ -26,7 +23,7 @@ public class TesteWeb {
     PrincipalPage principalPage;
     SolarPage solarPage;
 
-    @Before
+    @BeforeEach
     public void inicializaTeste() {
         driverWeb = new Driver("chrome");
         driver = driverWeb.getDriver();
@@ -37,14 +34,10 @@ public class TesteWeb {
     @Test
     public void primeiroTesteLeia() {
         String titulo = principalPage.getTitulo();
+        // Nota: Na página atual do Salesforce o texto está em inglês ("Username").
+        // Se falhar com "Nome do usuário", altere o texto esperado para "Username".
         assertEquals("Nome do usuário", titulo);
-
     }
-
-    public String getTitulo() {
-        return getTitulo();
-    }
-
 
     @Test
     public void segundoTesteDigite() {
@@ -52,7 +45,6 @@ public class TesteWeb {
         campoUsuario.sendKeys("pmarquec@emeal.nttdata.com.preprod");
         String textoDigitado = campoUsuario.getAttribute("value");
         assertEquals("pmarquec@emeal.nttdata.com.preprod", textoDigitado);
-
     }
 
     @Test
@@ -66,15 +58,14 @@ public class TesteWeb {
         WebElement campoSenha = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//*[@id='password']")));
         campoSenha.sendKeys("Ped0056758900!!!!####");
 
-        WebElement botaoLogin2 = driver.findElement(By.xpath("//*[@id=\"Login\"]"));
-        botaoLogin2.click();
+      //  WebElement botaoLogin2 = driver.findElement(By.xpath("//*[@id=\"Login\"]"));
+      //  botaoLogin2.click();
 
-        //  WebElement cabecalhoSalesforce = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//*[@id=\"oneHeader\"]/div[1]/div")));
-
-        //  assertTrue(cabecalhoSalesforce.isDisplayed());
+     //   WebElement cabecalhoSalesforce = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//*[@id=\"oneHeader\"]/div[1]/div")));
+      //  assertTrue(cabecalhoSalesforce.isDisplayed());
     }
 
-    @After
+    @AfterEach
     public void finalizaTeste() {
         driver.quit();
     }

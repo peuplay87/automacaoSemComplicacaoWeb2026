@@ -1,30 +1,20 @@
 package br.com.chronosacademy.pages;
 
 import br.com.chronosacademy.maps.PrincipalMap;
-import org.jspecify.annotations.NonNull;
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
-import org.openqa.selenium.support.PageFactoryFinder;
-
-import static org.junit.Assert.assertEquals;
 
 public class PrincipalPage {
     private WebDriver driver;
     private PrincipalMap principalMap;
 
-
     public PrincipalPage(WebDriver driver) {
         this.driver = driver;
         principalMap = new PrincipalMap();
-        PageFactory.initElements(driver,principalMap);
+        PageFactory.initElements(driver, principalMap);
     }
 
-
-    public String getTitulo(){
+    public String getTitulo() {
         return principalMap.txtTitulo.getText();
     }
-
-
 }
